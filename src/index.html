@@ -1,15 +1,90 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Bootstrap with Vite</title>
+        <meta name="theme-color" content="#f7f6f1">
+        <meta name="description" content="精選 20 個韓國熱門景點，從首爾街巷到濟州海岸，開始規劃你的韓國旅行。">
+        <title>韓國漫遊 — 20 個值得收藏的旅行目的地</title>
         <script type="module" src="./js/main.js"></script>
     </head>
 <body>
-<div class="container py-4 px-3 mx-auto">
-    <h1>Hello, Bootstrap and Vite!</h1>
-    <button class="btn btn-primary">Primary button</button>
-</div>
+    <div class="site-shell">
+        <header class="topbar">
+            <a class="brand" href="#top" aria-label="韓國漫遊首頁">
+                <span class="brand-mark" aria-hidden="true">K</span>
+                <span>韓國<span class="brand-light">漫遊</span></span>
+            </a>
+            <nav class="main-nav" aria-label="主選單">
+                <a class="nav-link active" href="#destinations">探索景點</a>
+                <a class="nav-link" href="#travel-note">旅行靈感</a>
+            </nav>
+            <a class="saved-link" href="#destinations" id="saved-shortcut">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                <span>我的收藏</span>
+                <span class="saved-count" id="saved-count">0</span>
+            </a>
+        </header>
+
+        <main id="top">
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT KOREA STORY</p>
+                    <h1 id="hero-title">把韓國的<br><span>美好時刻</span>收藏起來。</h1>
+                    <p class="hero-description">從首爾巷弄到濟州海岸，精選 20 個韓國人氣景點，遇見你下一段旅行故事。</p>
+                    <a class="hero-cta" href="#destinations">開始探索 <span aria-hidden="true">↘</span></a>
+                    <div class="hero-footnote"><span class="footnote-dot"></span> 20 個精選目的地 <span class="footnote-separator">·</span> 8 個旅行城市</div>
+                </div>
+                <div class="hero-art" role="img" aria-label="韓國傳統建築與山景">
+                    <div class="hero-photo"></div>
+                    <div class="hero-photo-shade"></div>
+                    <div class="hero-stamp"><span>여행</span><small>TRAVEL<br>YOUR WAY</small></div>
+                    <div class="hero-caption"><span class="caption-number">01</span><span><strong>景福宮</strong><small>SEOUL, SOUTH KOREA</small></span><span class="caption-arrow">↗</span></div>
+                    <span class="hero-scribble" aria-hidden="true">안녕, 한국!</span>
+                </div>
+                <div class="hero-index" aria-hidden="true">37° 33' N &nbsp; 126° 58' E</div>
+            </section>
+
+            <section class="destination-section" id="destinations" aria-labelledby="destinations-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow section-eyebrow">FIND YOUR PLACE</p>
+                        <h2 id="destinations-title">熱門目的地<span class="heading-period">.</span></h2>
+                        <p class="section-subtitle">下一站，去韓國哪裡？</p>
+                    </div>
+                    <div class="section-aside"><span class="aside-star">✳</span><span>把喜歡的地方<br>先放進口袋清單</span></div>
+                </div>
+
+                <div class="explore-tools">
+                    <div class="filter-list" id="category-filters" role="group" aria-label="依地區篩選">
+                        <button class="filter-chip active" type="button" data-filter="全部">全部 <span>20</span></button>
+                        <button class="filter-chip" type="button" data-filter="首爾">首爾</button>
+                        <button class="filter-chip" type="button" data-filter="釜山">釜山</button>
+                        <button class="filter-chip" type="button" data-filter="濟州">濟州</button>
+                        <button class="filter-chip" type="button" data-filter="其他地區">其他地區</button>
+                    </div>
+                    <label class="search-box">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+                        <input id="destination-search" type="search" placeholder="搜尋景點或城市" aria-label="搜尋景點或城市">
+                        <kbd>⌘ K</kbd>
+                    </label>
+                </div>
+                <div class="results-line"><span id="results-count">為你找到 20 個好去處</span><button class="saved-filter" id="saved-filter" type="button" aria-pressed="false"><span class="tiny-heart">♥</span> 只看我的收藏</button></div>
+                <div class="destination-grid" id="destination-grid" aria-live="polite"></div>
+                <div class="empty-state" id="empty-state" hidden>
+                    <span class="empty-icon">⌕</span><h3>還沒有找到這個地方</h3><p>試試其他關鍵字，或切換不同地區看看。</p>
+                    <button class="reset-search" id="reset-search" type="button">清除搜尋條件</button>
+                </div>
+            </section>
+
+            <section class="travel-note" id="travel-note">
+                <span class="note-flower" aria-hidden="true">✳</span>
+                <div><p class="eyebrow">A LITTLE NOTE FOR YOUR TRIP</p><h2>旅行，不用一次走完所有地方。</h2><p>先收藏讓你心動的景點，剩下的交給旅途慢慢發生。</p></div>
+                <a href="#destinations" aria-label="回到景點列表">回到景點 <span>↑</span></a>
+            </section>
+        </main>
+
+        <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">K</span><span>韓國<span class="brand-light">漫遊</span></span></a><span>為下一趟旅行，留一點想像。</span><span>SEOUL · BUSAN · JEJU</span></footer>
+    </div>
 </body>
 </html>
